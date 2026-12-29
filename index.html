@@ -914,6 +914,30 @@
     .compact-writing .post-card h3{ font-size:0.96rem; }
     .compact-writing .post-meta{ font-size:0.75rem; }
   }
+  /* Icons reinforce the section and skill labels. */
+  .ui-icon, .nav-icon{ width:1em; height:1em; flex:none; vertical-align:middle; }
+  .section h2{ display:flex; align-items:center; gap:0.65rem; }
+  .heading-icon{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:2.7rem; height:2.7rem; border:1px solid #c8dbd3; background:var(--teal-tint); color:var(--teal-dark); border-radius:9px; }
+  .heading-icon .ui-icon{ width:1.5rem; height:1.5rem; }
+  .skill-group h3{ display:flex; align-items:center; gap:0.5rem; color:var(--teal-dark); font-size:0.92rem; font-weight:600; }
+  .skill-group h3 .ui-icon{ width:1.35rem; height:1.35rem; }
+  .chip{ display:inline-flex; align-items:center; gap:0.42rem; padding:0.45rem 0.7rem; max-width:100%; }
+  .chip > span{ min-width:0; overflow-wrap:anywhere; }
+  .chip .ui-icon{ width:1.02rem; height:1.02rem; color:var(--teal); }
+  .hero-secondary a, .stat dt, .cv{ display:inline-flex; align-items:center; gap:0.45rem; }
+  .hero-secondary a .ui-icon, .cv .ui-icon{ width:1.1rem; height:1.1rem; }
+  .stat dt .ui-icon{ width:1.3rem; height:1.3rem; color:var(--teal-dark); }
+  .site-nav .nav-icon{ display:none; }
+  @media(max-width:980px){
+    .site-nav a{ display:flex; align-items:center; gap:0.7rem; }
+    .site-nav .nav-icon{ display:block; color:var(--teal-dark); width:1.15rem; height:1.15rem; }
+  }
+  @media(max-width:600px){
+    .heading-icon{ width:2.3rem; height:2.3rem; border-radius:7px; }
+    .heading-icon .ui-icon{ width:1.25rem; height:1.25rem; }
+    .chip{ font-size:0.84rem; padding:0.4rem 0.6rem; }
+    .chip .ui-icon{ width:0.95rem; height:0.95rem; }
+  }
 </style>
 </head>
 <body>
@@ -923,16 +947,16 @@
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
     <a href="#top" class="mark" aria-label="Back to top">MZ</a>
-    <a class="cv" href="Mohamed_Zakaria_CV.pdf" download="Mohamed_Zakaria_CV.pdf" type="application/pdf" aria-label="Download Mohamed Zakaria’s CV (PDF)">Download CV ↓</a>
+    <a class="cv" href="Mohamed_Zakaria_CV.pdf" download="Mohamed_Zakaria_CV.pdf" type="application/pdf" aria-label="Download Mohamed Zakaria’s CV (PDF)"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg><span>Download CV</span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
     <nav id="primary-nav" class="site-nav" aria-label="Portfolio">
-      <a href="#research">Research</a>
-      <a href="#experience">Work</a>
-      <a href="#education">Education</a>
-      <a href="#leadership">Leadership</a>
-      <a href="#skills">Skills</a>
-      <a href="#writing">Articles</a>
-      <a href="#contact" class="nav-cta">Contact</a>
+      <a href="#research"><svg class="nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M10 2v6l-6 10a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 8V2M7 14h10"/></svg><span>Research</span></a>
+      <a href="#experience"><svg class="nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM8 7V4h8v3M3 13h18M10 13v2h4v-2"/></svg><span>Work</span></a>
+      <a href="#education"><svg class="nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6M22 9v7"/></svg><span>Education</span></a>
+      <a href="#leadership"><svg class="nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M17 4a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-4M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg><span>Leadership</span></a>
+      <a href="#skills"><svg class="nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg><span>Skills</span></a>
+      <a href="#writing"><svg class="nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1 0-6h13M4 3v15M8 7h8M8 11h6"/></svg><span>Articles</span></a>
+      <a href="#contact" class="nav-cta"><svg class="nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Contact</span></a>
     </nav>
   </div>
 </header>
@@ -951,9 +975,9 @@
           <a class="btn btn-outline" href="#research">Research</a>
         </div>
         <p class="hero-secondary">
-          <a href="mailto:mozakk.io@gmail.com">Email me</a>
-          <a href="https://www.linkedin.com/in/mohamed-zakaria-09969b2a4/">LinkedIn</a>
-          <a href="https://github.com/zakk-io">GitHub</a>
+          <a href="mailto:mozakk.io@gmail.com"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Email me</span></a>
+          <a href="https://www.linkedin.com/in/mohamed-zakaria-09969b2a4/"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.850 3.370-1.850 3.601 0 4.267 2.370 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.140 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.200 24 24 23.227 24 22.271V1.729C24 .774 23.200 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
+          <a href="https://github.com/zakk-io"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg><span>GitHub</span></a>
         </p>
       </div>
       <nav class="selected" aria-label="Selected projects">
@@ -983,15 +1007,15 @@
 
     <dl class="stat-strip">
       <div class="stat">
-        <dt>Italy &amp; Rwanda</dt>
+        <dt><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2c-5 5-5 15 0 20M12 2c5 5 5 15 0 20"/></svg><span>Italy &amp; Rwanda</span></dt>
         <dd>AI research experience — University of Parma and Digital Umuganda</dd>
       </div>
       <div class="stat">
-        <dt>4.0/5.0</dt>
+        <dt><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6M22 9v7"/></svg><span>4.0/5.0</span></dt>
         <dd>Cumulative BSc GPA · Upper Second Class Honours</dd>
       </div>
       <div class="stat">
-        <dt>6th place</dt>
+        <dt><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4M17 5h4v3a4 4 0 0 1-4 4M12 15v4M8 21h8"/></svg><span>6th place</span></dt>
         <dd>Out of 300 teams at Code for Impact 2025 · Mastery Hub Rwanda</dd>
       </div>
     </dl>
@@ -999,7 +1023,7 @@
 
   <section id="research" class="section">
     <div class="wrap">
-      <h2>Research experience</h2>
+      <h2><span class="heading-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M10 2v6l-6 10a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 8V2M7 14h10"/></svg></span><span>Research experience</span></h2>
       <ol class="timeline">
         <li id="exp-parma">
           <div class="role-head">
@@ -1092,7 +1116,7 @@
 
   <section id="experience" class="section">
     <div class="wrap">
-      <h2 id="work">Work experience</h2>
+      <h2 id="work"><span class="heading-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM8 7V4h8v3M3 13h18M10 13v2h4v-2"/></svg></span><span>Work experience</span></h2>
       <ol class="timeline">
         <li>
           <div class="role-head">
@@ -1145,7 +1169,7 @@
 
   <section id="education" class="section section-tight">
     <div class="wrap">
-      <h2>Education</h2>
+      <h2><span class="heading-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6M22 9v7"/></svg></span><span>Education</span></h2>
       <div class="edu-card">
         <div>
           <h3>BSc (Hons) in Computer Science (Software Engineering)</h3>
@@ -1181,7 +1205,7 @@
 
   <section id="leadership" class="section">
     <div class="wrap">
-      <h2>Leadership &amp; community impact</h2>
+      <h2><span class="heading-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M17 4a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-4M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg></span><span>Leadership &amp; community impact</span></h2>
       <p class="section-intro">In 2026, my workshops, talks and mentoring reached <strong>up to 200 students</strong> across the Sudanese Youth Club (SYC), Nile Tech Community (NTC) and Sudanese Students Online Summit (SSOS).</p>
       <ol class="timeline">
         <li>
@@ -1261,86 +1285,86 @@
 
   <section id="skills" class="section">
     <div class="wrap">
-      <h2>Technical skills</h2>
+      <h2><span class="heading-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></span><span>Technical skills</span></h2>
       <div class="skills-grid">
         <div class="skill-group">
-          <h3>Machine learning</h3>
+          <h3><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V6M12 6a3 3 0 0 0-6-1 4 4 0 0 0-2 7 4 4 0 0 0 3 7 3 3 0 0 0 5-1M12 6a3 3 0 0 1 6-1 4 4 0 0 1 2 7 4 4 0 0 1-3 7 3 3 0 0 1-5-1M8 9l4 2m4 3-4 2"/></svg><span>Machine learning</span></h3>
           <ul class="chip-list">
-            <li class="chip">PyTorch</li>
-            <li class="chip">TensorFlow Lite</li>
-            <li class="chip">Hugging Face Transformers</li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 6 7 7 7 13a7 7 0 0 1-14 0c0-4 2-6 4-8 0 3 2 4 3 4 2-3 2-5 0-9z"/></svg><span>PyTorch</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6zM9 9h6v6H9zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>TensorFlow Lite</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8 9h.01M16 9h.01M7 13q5 7 10 0"/></svg><span>Hugging Face Transformers</span></li>
           </ul>
         </div>
         <div class="skill-group">
-          <h3>Model evaluation</h3>
+          <h3><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 17v-5M12 17V7M17 17v-8"/></svg><span>Model evaluation</span></h3>
           <ul class="chip-list">
-            <li class="chip">Class-level recall</li>
-            <li class="chip">Error analysis</li>
-            <li class="chip">Latency benchmarking</li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg><span>Class-level recall</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6"/></svg><span>Error analysis</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 6v6l4 2"/></svg><span>Latency benchmarking</span></li>
           </ul>
         </div>
         <div class="skill-group">
-          <h3>Applied AI</h3>
+          <h3><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-7 4 14 4-11 3 4h3"/></svg><span>Applied AI</span></h3>
           <ul class="chip-list">
-            <li class="chip">Speech synthesis</li>
-            <li class="chip">Model quantisation</li>
-            <li class="chip">Data labelling and preprocessing</li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-7 4 14 4-11 3 4h3"/></svg><span>Speech synthesis</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l6 6M3 9V3h6M21 3l-6 6M15 3h6v6M3 21l6-6M3 15v6h6M21 21l-6-6M15 21h6v-6"/></svg><span>Model quantisation</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h9l9 9-9 9-9-9zM7 7h.01"/></svg><span>Data labelling and preprocessing</span></li>
           </ul>
         </div>
         <div class="skill-group">
-          <h3>Generative AI</h3>
+          <h3><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg><span>Generative AI</span></h3>
           <ul class="chip-list">
-            <li class="chip">LLMs</li>
-            <li class="chip">Vision-Language Models</li>
-            <li class="chip">RAG</li>
-            <li class="chip">LangChain</li>
-            <li class="chip">Model Context Protocol (MCP)</li>
-            <li class="chip">OpenAI Agents SDK</li>
-            <li class="chip">Google ADK</li>
-            <li class="chip">Gemini API</li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V6M12 6a3 3 0 0 0-6-1 4 4 0 0 0-2 7 4 4 0 0 0 3 7 3 3 0 0 0 5-1M12 6a3 3 0 0 1 6-1 4 4 0 0 1 2 7 4 4 0 0 1-3 7 3 3 0 0 1-5-1M8 9l4 2m4 3-4 2"/></svg><span>LLMs</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg><span>Vision-Language Models</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6"/></svg><span>RAG</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/></svg><span>LangChain</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4M4 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4M20 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4M12 7v5M4 17v-5h16v5"/></svg><span>Model Context Protocol (MCP)</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14v13H5zM12 3v4M9 12h.01M15 12h.01M9 16h6M2 11v5M22 11v5"/></svg><span>OpenAI Agents SDK</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14v13H5zM12 3v4M9 12h.01M15 12h.01M9 16h6M2 11v5M22 11v5"/></svg><span>Google ADK</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg><span>Gemini API</span></li>
           </ul>
         </div>
         <div class="skill-group">
-          <h3>Programming</h3>
+          <h3><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg><span>Programming</span></h3>
           <ul class="chip-list">
-            <li class="chip">Python (main language)</li>
-            <li class="chip">Java</li>
-            <li class="chip">JavaScript (Node.js)</li>
-            <li class="chip">SQL</li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H8a3 3 0 0 0-3 3v3h7M12 3a3 3 0 0 1 3 3v5H8a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-3H8M15 6h3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-3M9 6h.01M11 18h.01"/></svg><span>Python (main language)</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 9h2a3 3 0 0 1 0 6h-2M5 22h13M9 2c-3 2 3 3 0 5M14 2c-3 2 3 3 0 5"/></svg><span>Java</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM10 8v7c0 2-1 3-3 2M17 9h-2a2 2 0 0 0 0 4h1a2 2 0 0 1 0 4h-3"/></svg><span>JavaScript (Node.js)</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6c0 2.2-3.6 4-8 4S4 8.2 4 6s3.6-4 8-4 8 1.8 8 4zM4 6v12c0 2.2 3.6 4 8 4s8-1.8 8-4V6M4 12c0 2.2 3.6 4 8 4s8-1.8 8-4"/></svg><span>SQL</span></li>
           </ul>
         </div>
         <div class="skill-group">
-          <h3>Backend &amp; APIs</h3>
+          <h3><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v8H3zM3 13h18v8H3zM6 7h.01M6 17h.01M10 7h7M10 17h7"/></svg><span>Backend &amp; APIs</span></h3>
           <ul class="chip-list">
-            <li class="chip">RESTful API design</li>
-            <li class="chip">FastAPI</li>
-            <li class="chip">Flask</li>
-            <li class="chip">Express.js</li>
-            <li class="chip">WebSockets</li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/></svg><span>RESTful API design</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 13h7l-1 9 10-12h-7z"/></svg><span>FastAPI</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M10 2v6l-6 10a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 8V2M7 14h10"/></svg><span>Flask</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v8H3zM3 13h18v8H3zM6 7h.01M6 17h.01M10 7h7M10 17h7"/></svg><span>Express.js</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4M4 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4M20 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4M12 7v5M4 17v-5h16v5"/></svg><span>WebSockets</span></li>
           </ul>
         </div>
         <div class="skill-group">
-          <h3>Databases</h3>
+          <h3><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6c0 2.2-3.6 4-8 4S4 8.2 4 6s3.6-4 8-4 8 1.8 8 4zM4 6v12c0 2.2 3.6 4 8 4s8-1.8 8-4V6M4 12c0 2.2 3.6 4 8 4s8-1.8 8-4"/></svg><span>Databases</span></h3>
           <ul class="chip-list">
-            <li class="chip">PostgreSQL</li>
-            <li class="chip">MongoDB</li>
-            <li class="chip">ChromaDB (vector database)</li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6c0 2.2-3.6 4-8 4S4 8.2 4 6s3.6-4 8-4 8 1.8 8 4zM4 6v12c0 2.2 3.6 4 8 4s8-1.8 8-4V6M4 12c0 2.2 3.6 4 8 4s8-1.8 8-4"/></svg><span>PostgreSQL</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C9 4 3 8 5 17c8 3 15-2 15-13zM4 21L15 10"/></svg><span>MongoDB</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>ChromaDB (vector database)</span></li>
           </ul>
         </div>
         <div class="skill-group">
-          <h3>ERP &amp; automation</h3>
+          <h3><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3zM15 15h6v6h-6zM9 6h5a4 4 0 0 1 4 4v5M6 9v9h9"/></svg><span>ERP &amp; automation</span></h3>
           <ul class="chip-list">
-            <li class="chip">Odoo</li>
-            <li class="chip">AI workflow automation</li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Odoo</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3zM15 15h6v6h-6zM9 6h5a4 4 0 0 1 4 4v5M6 9v9h9"/></svg><span>AI workflow automation</span></li>
           </ul>
         </div>
         <div class="skill-group">
-          <h3>Tools</h3>
+          <h3><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4 4 3-3a5 5 0 0 1-6 6l-8 8-4-4 8-8a5 5 0 0 1 6-6z"/></svg><span>Tools</span></h3>
           <ul class="chip-list">
-            <li class="chip">Git</li>
-            <li class="chip">GitHub Actions (CI/CD)</li>
-            <li class="chip">Docker</li>
-            <li class="chip">Postman</li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12zM8 8l8 8M8 8v7M8 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4M16 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg><span>Git</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3zM15 15h6v6h-6zM9 6h5a4 4 0 0 1 4 4v5M6 9v9h9"/></svg><span>GitHub Actions (CI/CD)</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 5l10 5"/></svg><span>Docker</span></li>
+            <li class="chip"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L9 15M22 2l-7 20-4-9-9-4z"/></svg><span>Postman</span></li>
           </ul>
         </div>
       </div>
@@ -1350,7 +1374,7 @@
   <section id="writing" class="section">
     <div class="wrap">
       <div class="writing-head">
-        <h2>Technical articles</h2>
+        <h2><span class="heading-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1 0-6h13M4 3v15M8 7h8M8 11h6"/></svg></span><span>Technical articles</span></h2>
         <a class="writing-all" href="blogs/index.html">All posts →</a>
       </div>
       <div class="writing-grid compact-writing">
@@ -1384,7 +1408,7 @@
 
   <section id="gallery" class="section section-tight">
     <div class="wrap">
-      <h2>Life Beyond Code</h2>
+      <h2><span class="heading-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4v15H3zM12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg></span><span>Life Beyond Code</span></h2>
       <div class="gallery-grid">
         <div class="gallery-item">
           <img loading="lazy" src="imgs/1.jpeg" alt="Life moment 1">
@@ -1410,7 +1434,7 @@
 
   <section id="contact" class="section contact-section">
     <div class="wrap">
-      <h2>Let's talk</h2>
+      <h2><span class="heading-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></span><span>Let's talk</span></h2>
       <p class="contact-lede">Based in Kigali, Rwanda. The fastest way to reach me is email.</p>
       <a class="contact-email" href="mailto:mozakk.io@gmail.com">mozakk.io@gmail.com</a>
       <div class="contact-links">
