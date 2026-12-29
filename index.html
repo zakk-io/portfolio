@@ -667,6 +667,8 @@
     gap:1rem 2rem;
     align-items:flex-start;
   }
+  .edu-card h4{ margin:1.2rem 0 0.35rem; color:var(--teal-dark); }
+  .thesis{ max-width:66ch; margin-bottom:0.5rem; }
   .edu-card h3{ font-size:1.1rem; margin-bottom:0.3rem; }
   .edu-org{ color:var(--teal-dark); font-weight:500; margin-bottom:0.9rem; }
   .edu-card .role-points{ margin-bottom:1.1rem; }
@@ -889,7 +891,7 @@
         <p class="hero-location">Kigali, Rwanda</p>
         <h1>Mohamed Zakaria Mohamed Ahmed</h1>
         <p class="hero-role">Software Engineer at Sokrab Group</p>
-        <p class="hero-lede">I build Odoo applications and AI agents that help teams work with business data. My research interests include speech technology for African languages and AI that runs on low-cost devices.</p>
+        <p class="hero-lede">I build Odoo applications and AI agents that help managers analyse sales and generate reports. My research explores speech technology for African languages and how AI models perform on low-cost devices.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#experience">Work experience</a>
           <a class="btn btn-outline" href="#research">Research</a>
@@ -936,7 +938,7 @@
       </div>
       <div class="stat">
         <dt>6th place</dt>
-        <dd>Code for Impact 2025 · Mastery Hub Rwanda</dd>
+        <dd>Out of 300 teams at Code for Impact 2025 · Mastery Hub Rwanda</dd>
       </div>
     </dl>
   </section>
@@ -947,7 +949,7 @@
       <ol class="timeline">
         <li id="exp-parma">
           <div class="role-head">
-            <h3>AI Research &amp; Engineering Intern (Erasmus+) — <span class="role-org">Università degli Studi di Parma</span></h3>
+            <h3>AI Research Intern (Erasmus+) — <span class="role-org">Università degli Studi di Parma</span></h3>
             <span class="role-date">Jul — Aug 2026</span>
           </div>
           <p class="role-loc">Parma, Italy</p>
@@ -961,8 +963,9 @@
                 </div>
               </div>
               <dl class="project-row">
-                <dt>Problem</dt><dd>Cloud-based ECG analysis sends sensitive heart recordings off-site to a remote server, exposing patient data outside the clinic's control.</dd>
-                <dt>Solution</dt><dd>An offline system that reads a heartbeat from a strip image and classifies it locally (~18 ms per image on one CPU core).</dd>
+                <dt>Question</dt><dd>How reliably can a small model classify five types of heartbeats from ECG images without sending recordings to a server?</dd>
+                <dt>Method</dt><dd>I generated labelled images from ECG5000 to distinguish errors in reading the signal from errors in classifying it. I built a 9 KB, 8-bit TensorFlow Lite model and evaluated it with researchers at Parma.</dd>
+                <dt>Results</dt><dd>The system classified <strong>927 of 1,000 images</strong> correctly, averaging 17.8 ms per image on one laptop CPU core. Recall varied by class. The system identified only 51% of premature ventricular contractions and 30% of beats labelled unclassified.</dd>
               </dl>
             </article>
           </div>
@@ -984,8 +987,9 @@
                 </div>
               </div>
               <dl class="project-row">
-                <dt>Problem</dt><dd>More than 158,000 Rwandans live with a visual impairment (2022 census), and leading assistive glasses (Envision, OrCam) cost $599–$4,000+ and do not support Kinyarwanda.</dd>
-                <dt>Solution</dt><dd>A system that describes a scene or reads printed text aloud in Kinyarwanda from a camera image, built by combining three existing open AI models.</dd>
+                <dt>Goal</dt><dd>Help people with visual impairments hear scene descriptions and printed text in Kinyarwanda.</dd>
+                <dt>Prototype</dt><dd>I connected Qwen3-VL, NLLB-200 and a Kinyarwanda speech synthesiser. Using 8-bit quantisation reduced estimated memory for translation weights from 5.2 GB to 1.3 GB.</dd>
+                <dt>Testing</dt><dd>In informal trials, a scene description took <strong>31.5 seconds</strong> on average and reading text took 43 seconds. A person’s surroundings could change before they heard the description.</dd>
               </dl>
               <details>
                 <summary>Play demo on this page</summary>
@@ -1031,8 +1035,8 @@
           </div>
           <p class="role-loc">Kigali, Rwanda</p>
           <ul class="role-points">
-            <li>Customize Odoo ERP solutions and build custom Odoo apps to support clients' business processes.</li>
-            <li>Build AI automation workflows for repetitive tasks in day-to-day business operations. <a href="https://drive.google.com/file/d/10Wc29auXZUcPPLZ325033G_gP6L7EnPB/view?usp=sharing">Watch automation demo</a></li>
+            <li>Build and customise Odoo ERP applications to record and manage clients’ business transactions.</li>
+            <li>Automate lead qualification for clients. <a href="https://drive.google.com/file/d/10Wc29auXZUcPPLZ325033G_gP6L7EnPB/view?usp=sharing">Watch automation demo</a></li>
             <li>Prepare Product Requirements Documents (PRDs) and technical proposals to define project requirements and implementation approaches.</li>
             <li>Help coworkers use AI tools in their daily work.</li>
           </ul>
@@ -1045,8 +1049,8 @@
                 </div>
               </div>
               <dl class="project-row">
-                <dt>Problem</dt><dd>Employees need to query and act on ERP data without learning Odoo's interface.</dd>
-                <dt>Solution</dt><dd>A conversational AI layer over Odoo with a hybrid ORM + read-only SQL architecture, letting the agent execute native Odoo actions while handling complex cross-model analytics queries in natural language.</dd>
+                <dt>Use case</dt><dd>Managers can ask sales questions in plain language and generate reports directly from the ERP database.</dd>
+                <dt>My work</dt><dd>I built an agent that uses custom tools to translate questions into read-only SQL queries. It uses Odoo’s own application interface for actions that change records.</dd>
               </dl>
               <details>
                 <summary>Play demo on this page</summary>
@@ -1069,18 +1073,30 @@
       <h2>Education</h2>
       <div class="edu-card">
         <div>
-          <h3>BSc in Computer Science (Software Engineering)</h3>
-          <p class="edu-org">INES-Ruhengeri, Rwanda</p>
+          <h3>BSc (Hons) in Computer Science (Software Engineering)</h3>
+          <p class="edu-org">INES-Ruhengeri · Musanze, Rwanda · Taught in English</p>
           <ul class="role-points">
             <li><strong>Cumulative GPA: 4.0/5.0</strong> (Upper Second Class Honours)</li>
             <li>Earned a <strong>5.0/5.0 GPA in every semester of my final two years</strong>.</li>
           </ul>
-          <p class="edu-coursework">
-            <span>Quantitative coursework</span>
-            Probability and Statistics (MAT 1202), Operational Research (CSC 1206), Data Mining and Data Warehousing (SWE 3408), Artificial Intelligence (SWE 3513), Physics for Engineers (PHY 1201)
-          </p>
+          <h4>Dissertation · 19/20</h4>
+          <p class="thesis"><strong>Enhancing Kinyarwanda Speech Technology for Easier Integration</strong></p>
+          <p class="thesis">I built a REST API in Python and Flask for Meta’s MMS-TTS speech model. I loaded the model once at startup, generated audio in memory and compared response times with the original implementation.</p>
+          <details>
+            <summary>Selected marks and coursework</summary>
+            <ul class="role-points">
+              <li>Advanced Database Management Systems <strong>87.78%</strong></li>
+              <li>Database Management Systems <strong>86.50%</strong></li>
+              <li>Data Mining and Data Warehousing <strong>83.50%</strong></li>
+              <li>Management Information Systems <strong>90%</strong></li>
+            </ul>
+            <p class="edu-coursework">
+              <span>Quantitative coursework</span>
+              Probability and Statistics (MAT 1202), Operational Research (CSC 1206), Data Mining and Data Warehousing (SWE 3408), Artificial Intelligence (SWE 3513), Physics for Engineers (PHY 1201)
+            </p>
+          </details>
         </div>
-        <span class="edu-date">Graduation: Oct 2026</span>
+        <span class="edu-date">Sep 2023 – Oct 2026</span>
       </div>
     </div>
   </section>
@@ -1096,27 +1112,28 @@
           </div>
           <p class="role-loc">Kigali, Rwanda</p>
           <ul class="role-points">
-            <li>Placed <strong>6th</strong> and ranked among the <strong>Top 10 startups</strong> at Code for Impact 2025 by Mastery Hub Rwanda for making Kinyarwanda speech technology easier to use. We deployed Meta's open-source Kinyarwanda text-to-speech model as a fast service any application could call, and demonstrated it in a smart glove that turns sign language into speech.</li>
+            <li>Led a team that placed <strong>6th out of 300 teams</strong> at Code for Impact 2025. We built an API and a software development kit so developers could add Kinyarwanda speech to their apps without hosting Meta’s model themselves.</li>
+            <li>We demonstrated the service with a smart glove that converts signs into speech.</li>
           </ul>
         </li>
         <li>
           <div class="role-head">
-            <h3>Volunteer — <span class="role-org">Rural Social Industrial Complexes (RSIC)</span></h3>
+            <h3>Volunteer Software Engineer &amp; Team Lead — <span class="role-org">Rural Social Industrial Complexes (RSIC)</span></h3>
             <span class="role-date">Aug 2026 — Present</span>
           </div>
           <p class="role-loc">Sudan</p>
           <ul class="role-points">
-            <li>Software Engineer Volunteer: lead a team of 3 volunteers bringing AI to a Sudanese non-profit initiative that supports rural communities through local industry and social development.</li>
+            <li>Lead three volunteer developers at a Sudanese non-profit that supports rural communities through local industry and social development.</li>
             <li>Built the organisation's first <strong>retrieval-augmented generation (RAG)</strong> chatbot, which answers visitors' questions using its own documents.</li>
           </ul>
         </li>
         <li>
           <div class="role-head">
-            <h3>Workshop Speaker — <span class="role-org">Sudanese Youth Club (SYC)</span></h3>
+            <h3>Workshop Speaker &amp; Mentor — <span class="role-org">Sudanese Youth Club (SYC)</span></h3>
             <span class="role-date">Jul 2026</span>
           </div>
           <ul class="role-points">
-            <li>Made Generative AI and AI agents approachable for high school students through two sessions, giving them practical first steps to start learning AI early.</li>
+            <li>Led two sessions introducing high school students to generative AI and AI agents. Across this club, Nile Tech Community and the Sudanese Students Online Summit, my workshops, talks and mentoring reached up to 200 students in 2026.</li>
             <li>Mentored five female students in building a graduation project: a chatbot providing cultural information about different regions of Sudan. Their project was selected as one of SYC's best projects.</li>
           </ul>
         </li>
@@ -1148,6 +1165,30 @@
       <h2>Technical skills</h2>
       <div class="skills-grid">
         <div class="skill-group">
+          <h3>Machine learning</h3>
+          <ul class="chip-list">
+            <li class="chip">PyTorch</li>
+            <li class="chip">TensorFlow Lite</li>
+            <li class="chip">Hugging Face Transformers</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Model evaluation</h3>
+          <ul class="chip-list">
+            <li class="chip">Class-level recall</li>
+            <li class="chip">Error analysis</li>
+            <li class="chip">Latency benchmarking</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Applied AI</h3>
+          <ul class="chip-list">
+            <li class="chip">Speech synthesis</li>
+            <li class="chip">Model quantisation</li>
+            <li class="chip">Data labelling and preprocessing</li>
+          </ul>
+        </div>
+        <div class="skill-group">
           <h3>Generative AI</h3>
           <ul class="chip-list">
             <li class="chip">LLMs</li>
@@ -1164,6 +1205,7 @@
           <h3>Programming</h3>
           <ul class="chip-list">
             <li class="chip">Python (main language)</li>
+            <li class="chip">Java</li>
             <li class="chip">JavaScript (Node.js)</li>
             <li class="chip">SQL</li>
           </ul>
