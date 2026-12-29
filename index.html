@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
+    --section-tint:#EDF3F7;
     --paper:#F4F5F0;
     --surface:#FBFBF9;
     --ink:#14191A;
@@ -321,6 +322,9 @@
   }
 
   /* ---------- Sections ---------- */
+  main > .section{ background-color:#fff; }
+  main > .section:nth-child(odd of .section){ background-color:var(--section-tint); }
+
   .section{
     padding:3.25rem 0;
     border-top:1px solid var(--line);
@@ -869,7 +873,7 @@
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
     <a href="#top" class="mark" aria-label="Back to top">MZ</a>
-    <a class="cv" href="Mohamed_Zakaria_CV.pdf" download>Download CV ↓</a>
+    <a class="cv" href="Mohamed_Zakaria_CV.pdf" download="Mohamed_Zakaria_CV.pdf" type="application/pdf" aria-label="Download Mohamed Zakaria’s CV (PDF)">Download CV ↓</a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
     <nav id="primary-nav" class="site-nav" aria-label="Portfolio">
       <a href="#research">Research</a>
