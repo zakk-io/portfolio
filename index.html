@@ -866,6 +866,54 @@
     .hero-secondary{ gap:0.9rem; }
     .cv{ padding-inline:0.65rem; }
   }
+  /* Concise summaries stay visible; additional detail expands on demand. */
+  .card-summary{ color:var(--ink-soft); max-width:70ch; line-height:1.6; }
+  .card-summary strong{ color:var(--ink); }
+  .project-card{ gap:0.65rem; }
+  .project-head{ gap:0.4rem 1rem; }
+  .project-links a{ min-height:2.25rem; }
+  .disclosure{ margin-top:0; min-width:0; }
+  .disclosure > summary{
+    display:list-item;
+    border-top:1px solid var(--line);
+    padding:0.65rem 0;
+    font-size:0.94rem;
+    line-height:1.4;
+    min-height:44px;
+  }
+  .disclosure > summary::marker{ color:var(--teal); }
+  .disclosure > summary:hover{ color:var(--ink); }
+  .disclosure[open] > summary{ margin-bottom:0.5rem; }
+  .disclosure .project-row{ margin-bottom:0.5rem; }
+  .disclosure .role-points{ margin-bottom:0.5rem; }
+  .role-disclosure{ max-width:74ch; margin:0.4rem 0; }
+  .role-disclosure > summary{ border-top:0; text-decoration:underline; text-underline-offset:0.2em; }
+  .role-disclosure + .role-projects{ margin-top:1rem; }
+  #leadership .timeline > li{ padding-bottom:1.55rem; }
+  #leadership .timeline > li:last-child{ padding-bottom:0; }
+  .compact-writing{ display:grid; grid-template-columns:1fr; gap:0.65rem; }
+  .compact-writing .post-card{
+    display:grid;
+    grid-template-columns:112px minmax(0,1fr);
+    align-items:center;
+    border-radius:8px;
+    overflow:hidden;
+    padding:0.6rem;
+  }
+  .compact-writing .post-cover{ width:100%; height:80px; aspect-ratio:auto; border-radius:4px; overflow:hidden; }
+  .compact-writing .post-card-body{ padding:0.4rem 2.75rem 0.4rem 0.8rem; gap:0.3rem; position:relative; }
+  .compact-writing .post-read{ position:absolute; top:50%; right:0.6rem; transform:translateY(-50%); font-size:1.3rem; }
+  .compact-writing .post-meta{ font-size:0.8rem; }
+  .compact-writing .post-card h3{ font-size:1.05rem; line-height:1.35; overflow-wrap:anywhere; }
+  .compact-writing .post-card:hover, .compact-writing .post-card:focus-visible{ border-color:var(--teal); }
+  @media(max-width:600px){
+    .compact-writing .post-card{ grid-template-columns:64px minmax(0,1fr); padding:0.45rem; }
+    .compact-writing .post-cover{ height:64px; }
+    .compact-writing .post-card-body{ padding:0.3rem 1.5rem 0.3rem 0.6rem; }
+    .compact-writing .post-read{ right:0.1rem; }
+    .compact-writing .post-card h3{ font-size:0.96rem; }
+    .compact-writing .post-meta{ font-size:0.75rem; }
+  }
 </style>
 </head>
 <body>
@@ -962,17 +1010,21 @@
           <div class="role-projects">
             <article class="project-card" id="project-ecg">
               <div class="project-head">
-                <h3>Evaluating a Quantized ECG Heartbeat Classifier for Edge Devices</h3>
+                <h3>ECG heartbeat classification on edge devices</h3>
                 <div class="project-links">
                   <a href="blogs/shrinking-heartbeat-classifier-tiny-devices/index.html" class="icon-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg> Article</a>
                   <a href="https://github.com/zakk-io/ECG-Classification-API" class="icon-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> Code</a>
                 </div>
               </div>
-              <dl class="project-row">
+              <p class="card-summary"><strong>92.7% overall accuracy</strong> across 1,000 ECG images, with important differences in recall between heartbeat classes. Average processing time was 17.8 ms per image.</p>
+              <details class="disclosure project-disclosure">
+                <summary>Research methods and results</summary>
+                <dl class="project-row">
                 <dt>Question</dt><dd>How reliably can a small model classify five types of heartbeats from ECG images without sending recordings to a server?</dd>
                 <dt>Method</dt><dd>I generated labelled images from ECG5000 to distinguish errors in reading the signal from errors in classifying it. I built a 9 KB, 8-bit TensorFlow Lite model and evaluated it with researchers at Parma.</dd>
                 <dt>Results</dt><dd>The system classified <strong>927 of 1,000 images</strong> correctly, averaging 17.8 ms per image on one laptop CPU core. Recall varied by class. The system identified only 51% of premature ventricular contractions and 30% of beats labelled unclassified.</dd>
               </dl>
+              </details>
             </article>
           </div>
         </li>
@@ -985,19 +1037,23 @@
           <div class="role-projects two">
             <article class="project-card" id="project-visiontts">
               <div class="project-head">
-                <h3>VisionTTS: Describing Scenes Aloud in Kinyarwanda for People with Visual Impairments</h3>
+                <h3>VisionTTS — Kinyarwanda scene-to-speech</h3>
                 <div class="project-links">
                   <a href="blogs/smart-glasses-kinyarwanda-vision-to-speech/index.html" class="icon-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg> Article</a>
                   <a href="https://github.com/zakk-io/VisionTTS" class="icon-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> Code</a>
                   <a href="https://youtube.com/shorts/PjjrJgnLv74?si=NTTGMFs2FZMRcIYl" class="icon-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg> YouTube</a>
                 </div>
               </div>
-              <dl class="project-row">
+              <p class="card-summary">A prototype that describes surroundings aloud for people with visual impairments. Translation weight memory fell from <strong>5.2 GB to 1.3 GB</strong>; scene descriptions still averaged 31.5 seconds.</p>
+              <details class="disclosure project-disclosure">
+                <summary>Prototype details and testing</summary>
+                <dl class="project-row">
                 <dt>Goal</dt><dd>Help people with visual impairments hear scene descriptions and printed text in Kinyarwanda.</dd>
                 <dt>Prototype</dt><dd>I connected Qwen3-VL, NLLB-200 and a Kinyarwanda speech synthesiser. Using 8-bit quantisation reduced estimated memory for translation weights from 5.2 GB to 1.3 GB.</dd>
                 <dt>Testing</dt><dd>In informal trials, a scene description took <strong>31.5 seconds</strong> on average and reading text took 43 seconds. A person’s surroundings could change before they heard the description.</dd>
               </dl>
-              <details>
+              </details>
+              <details class="disclosure demo-disclosure">
                 <summary>Play demo on this page</summary>
                 <div class="video-embed">
                 <iframe src="https://www.youtube.com/embed/PjjrJgnLv74?si=WTX_MVe2WaNV8cxO" title="VisionTTS demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -1007,17 +1063,21 @@
 
             <article class="project-card" id="project-ksl">
               <div class="project-head">
-                <h3>Kinyarwanda Sign Language (KSL) Gesture Recognition</h3>
+                <h3>Kinyarwanda Sign Language recognition</h3>
                 <div class="project-links">
                   <a href="blogs/sign-to-speech-rwanda-deaf-community/index.html" class="icon-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg> Article</a>
                   <a href="https://www.youtube.com/watch?v=-rzLZ2ggkmw" class="icon-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg> YouTube</a>
                 </div>
               </div>
-              <dl class="project-row">
+              <p class="card-summary">An offline prototype that converts signs to speech using a <strong>6.9 KB model</strong> for low-cost wearable devices.</p>
+              <details class="disclosure project-disclosure">
+                <summary>Project details</summary>
+                <dl class="project-row">
                 <dt>Problem</dt><dd>About 70,000 Rwandans are deaf or speech-impaired, and few people around them understand Kinyarwanda Sign Language (KSL). No public KSL dataset or tool existed.</dd>
                 <dt>Solution</dt><dd>An offline system that recognises KSL signs from a camera and speaks them in Kinyarwanda, using a tiny 6.9 KB model small enough for a low-cost wearable.</dd>
               </dl>
-              <details>
+              </details>
+              <details class="disclosure demo-disclosure">
                 <summary>Play demo on this page</summary>
                 <div class="video-embed">
                 <iframe src="https://www.youtube.com/embed/-rzLZ2ggkmw?si=F8b-JdRzTFGaJLxC" title="Kinyarwanda Sign Language recognition demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -1040,12 +1100,16 @@
             <span class="role-date">Jul 2026 — Present</span>
           </div>
           <p class="role-loc">Kigali, Rwanda</p>
-          <ul class="role-points">
+          <p class="card-summary">I develop Odoo ERP applications, build AI automation workflows and document client requirements.</p>
+          <details class="disclosure role-disclosure">
+            <summary>Responsibilities and automation demo</summary>
+            <ul class="role-points">
             <li>Build and customise Odoo ERP applications to record and manage clients’ business transactions.</li>
             <li>Automate lead qualification for clients. <a href="https://drive.google.com/file/d/10Wc29auXZUcPPLZ325033G_gP6L7EnPB/view?usp=sharing">Watch automation demo</a></li>
             <li>Prepare Product Requirements Documents (PRDs) and technical proposals to define project requirements and implementation approaches.</li>
             <li>Help coworkers use AI tools in their daily work.</li>
           </ul>
+          </details>
           <div class="role-projects">
             <article class="project-card" id="project-odoo-agent">
               <div class="project-head">
@@ -1054,19 +1118,24 @@
                   <a href="https://youtu.be/9TT4dH_IXvw?si=Wo8Fa0UMfNHoT8x6" class="icon-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg> YouTube</a>
                 </div>
               </div>
-              <dl class="project-row">
+              <p class="card-summary">Managers can ask sales questions in natural language and generate reports directly from the ERP database.</p>
+              <details class="disclosure project-disclosure">
+                <summary>Implementation and technology</summary>
+                <dl class="project-row">
                 <dt>Use case</dt><dd>Managers can ask sales questions in plain language and generate reports directly from the ERP database.</dd>
                 <dt>My work</dt><dd>I built an agent that uses custom tools to translate questions into read-only SQL queries. It uses Odoo’s own application interface for actions that change records.</dd>
               </dl>
-              <details>
+                <div class="project-tech">
+                <span class="tech-tag">FastAPI</span><span class="tech-tag">MCP</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">LangChain</span><span class="tech-tag">Vue.js</span><span class="tech-tag">Docker</span>
+              </div>
+              </details>
+              <details class="disclosure demo-disclosure">
                 <summary>Play demo on this page</summary>
                 <div class="video-embed">
                 <iframe src="https://www.youtube.com/embed/9TT4dH_IXvw?si=Wo8Fa0UMfNHoT8x6" title="Odoo AI Agent demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
               </div>
               </details>
-              <div class="project-tech">
-                <span class="tech-tag">FastAPI</span><span class="tech-tag">MCP</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">LangChain</span><span class="tech-tag">Vue.js</span><span class="tech-tag">Docker</span>
-              </div>
+              
             </article>
           </div>
         </li>
@@ -1087,7 +1156,10 @@
           </ul>
           <h4>Dissertation · 19/20</h4>
           <p class="thesis"><strong>Enhancing Kinyarwanda Speech Technology for Easier Integration</strong></p>
-          <p class="thesis">I built a REST API in Python and Flask for Meta’s MMS-TTS speech model. I loaded the model once at startup, generated audio in memory and compared response times with the original implementation.</p>
+          <details class="disclosure role-disclosure">
+            <summary>Dissertation details</summary>
+            <p class="thesis">I built a REST API in Python and Flask for Meta’s MMS-TTS speech model. I loaded the model once at startup, generated audio in memory and compared response times with the original implementation.</p>
+          </details>
           <details>
             <summary>Selected marks and coursework</summary>
             <ul class="role-points">
@@ -1118,10 +1190,14 @@
             <span class="role-date">2025</span>
           </div>
           <p class="role-loc">Kigali, Rwanda</p>
-          <ul class="role-points">
+          <p class="card-summary">Led a team to <strong>6th out of 300 teams</strong> with a Kinyarwanda text-to-speech service.</p>
+          <details class="disclosure role-disclosure">
+            <summary>About the competition project</summary>
+            <ul class="role-points">
             <li>Led a team that placed <strong>6th out of 300 teams</strong> at Code for Impact 2025. We built an API and a software development kit so developers could add Kinyarwanda speech to their apps without hosting Meta’s model themselves.</li>
             <li>We demonstrated the service with a smart glove that converts signs into speech.</li>
           </ul>
+          </details>
         </li>
         <li>
           <div class="role-head">
@@ -1129,20 +1205,28 @@
             <span class="role-date">Aug 2026 — Present</span>
           </div>
           <p class="role-loc">Sudan</p>
-          <ul class="role-points">
+          <p class="card-summary">Lead three volunteer developers and built the organisation’s first RAG chatbot.</p>
+          <details class="disclosure role-disclosure">
+            <summary>About my volunteer work</summary>
+            <ul class="role-points">
             <li>Lead three volunteer developers at a Sudanese non-profit that supports rural communities through local industry and social development.</li>
             <li>Built the organisation's first <strong>retrieval-augmented generation (RAG)</strong> chatbot, which answers visitors' questions using its own documents.</li>
           </ul>
+          </details>
         </li>
         <li>
           <div class="role-head">
             <h3>Workshop Speaker &amp; Mentor — <span class="role-org">Sudanese Youth Club (SYC)</span></h3>
             <span class="role-date">Jul 2026</span>
           </div>
-          <ul class="role-points">
+          <p class="card-summary">Introduced students to AI agents and mentored five students whose chatbot was selected among SYC’s best projects.</p>
+          <details class="disclosure role-disclosure">
+            <summary>About the SYC workshops</summary>
+            <ul class="role-points">
             <li>Led two sessions introducing high school students to generative AI and AI agents.</li>
             <li>Mentored five female students in building a graduation project: a chatbot providing cultural information about different regions of Sudan. Their project was selected as one of SYC's best projects.</li>
           </ul>
+          </details>
         </li>
         <li>
           <div class="role-head">
@@ -1150,18 +1234,26 @@
             <span class="role-date">2026</span>
           </div>
           <p class="role-loc">Kigali, Rwanda</p>
-          <ul class="role-points">
+          <p class="card-summary">Helped computer science students plan their software engineering careers and build projects.</p>
+          <details class="disclosure role-disclosure">
+            <summary>About the NTC workshop</summary>
+            <ul class="role-points">
             <li>Shared my own path from university student to working software engineer in Rwanda with first-year and graduating Computer Science students, and encouraged them to build projects and start their careers early.</li>
           </ul>
+          </details>
         </li>
         <li>
           <div class="role-head">
             <h3>Workshop Speaker — <span class="role-org">Sudanese Students Online Summit (SSOS)</span></h3>
             <span class="role-date">Mar &amp; Aug 2026</span>
           </div>
-          <ul class="role-points">
+          <p class="card-summary">Led sessions on software engineering careers and finding international opportunities.</p>
+          <details class="disclosure role-disclosure">
+            <summary>About the SSOS sessions</summary>
+            <ul class="role-points">
             <li>Led two sessions for Sudanese students: one mapping software engineering career paths (Backend, Data, Mobile, Cybersecurity) and one on securing internships, scholarships and international opportunities. Received a certificate of appreciation.</li>
           </ul>
+          </details>
         </li>
       </ol>
     </div>
@@ -1261,29 +1353,29 @@
         <h2>Technical articles</h2>
         <a class="writing-all" href="blogs/index.html">All posts →</a>
       </div>
-      <div class="writing-grid">
+      <div class="writing-grid compact-writing">
         <a class="post-card" href="blogs/shrinking-heartbeat-classifier-tiny-devices/index.html">
           <div class="post-cover"><img src="blogs/shrinking-heartbeat-classifier-tiny-devices/cover.jpg" alt="Hospital patient monitor showing ECG waveforms" loading="lazy"></div>
           <div class="post-card-body">
             <p class="post-meta"><span class="ctx">University of Parma</span><span>10 min read</span></p>
-            <h3>How I Shrank a Heartbeat Classifier for Tiny Devices</h3>
-            <span class="post-read">Read the post →</span>
+            <h3>Shrinking a heartbeat classifier for tiny devices</h3>
+            <span class="post-read" aria-hidden="true">→</span>
           </div>
         </a>
         <a class="post-card" href="blogs/smart-glasses-kinyarwanda-vision-to-speech/index.html">
           <div class="post-cover"><img src="blogs/smart-glasses-kinyarwanda-vision-to-speech/Screenshot_from_2026-04-16_12-37-23.png" alt="3D model of the VisionTTS glasses frame" loading="lazy"></div>
           <div class="post-card-body">
             <p class="post-meta"><span class="ctx">Digital Umuganda</span><span>14 min read</span></p>
-            <h3>Toward Smart Glasses That Describe the World in Kinyarwanda: A Quantized Vision-to-Speech Cascade for Visual Impairment</h3>
-            <span class="post-read">Read the post →</span>
+            <h3>Smart glasses that describe the world in Kinyarwanda</h3>
+            <span class="post-read" aria-hidden="true">→</span>
           </div>
         </a>
         <a class="post-card" href="blogs/sign-to-speech-rwanda-deaf-community/index.html">
           <div class="post-cover fit-contain"><img src="blogs/sign-to-speech-rwanda-deaf-community/cover.jpeg" alt="Illustrated hand-sign alphabet chart" loading="lazy"></div>
           <div class="post-card-body">
             <p class="post-meta"><span class="ctx">Digital Umuganda</span><span>13 min read</span></p>
-            <h3>Closing the Communication Gap: First Steps Toward a Sign-to-Speech solution for Rwanda's Deaf and Non-Verbal Community</h3>
-            <span class="post-read">Read the post →</span>
+            <h3>Sign-to-speech for Rwanda’s deaf and non-verbal community</h3>
+            <span class="post-read" aria-hidden="true">→</span>
           </div>
         </a>
       </div>
